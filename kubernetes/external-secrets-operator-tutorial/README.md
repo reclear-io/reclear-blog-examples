@@ -34,7 +34,7 @@ make validate
 
 `make setup` creates a kind cluster named `eso-tutorial`, installs the pinned ESO chart, waits for the deployment, and applies the test store and ExternalSecret resources.
 
-`make validate` checks that the store is Ready and that the target Kubernetes Secret contains `DATABASE_URL` and `LOG_LEVEL`.
+`make validate` renders the pinned ESO chart with CRDs, verifies the expected custom-resource kinds and names in the test manifests, and does not require a Kubernetes cluster or a preconfigured Helm repository.
 
 Inspect the reconciliation status:
 

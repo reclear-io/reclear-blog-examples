@@ -21,9 +21,10 @@ setup:
 validate:
 	@set -eu; \
 	mkdir -p .tmp; \
-	helm template external-secrets external-secrets/external-secrets \
+	trap 'rm -rf .tmp' EXIT; \
+	helm template external-secrets \
+		https://github.com/external-secrets/external-secrets/releases/download/helm-chart-$(ESO_CHART_VERSION)/external-secrets-$(ESO_CHART_VERSION).tgz \
 		--namespace external-secrets \
-		--version $(ESO_CHART_VERSION) \
 		--kube-version 1.32.2 \
 		--include-crds > .tmp/eso-chart.yaml; \
 	grep -q 'kind: ClusterSecretStore' cluster-secret-store.yaml; \
